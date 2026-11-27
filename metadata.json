@@ -1,0 +1,6 @@
+{
+  "name": "Secret Birthday Gift",
+  "description": "An interactive multi-stage birthday surprise web application featuring a midnight countdown, Shinchan lockscreen, dynamic teaser, and floating mystery gift boxes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

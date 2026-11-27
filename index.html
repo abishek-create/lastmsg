@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <title>Happy Birthday Jeni! 💖 A Surprise From Abishek</title>
+    <meta name="description" content="A magical theatrical birthday surprise for Jeni from her loving husband Abishek, counting down to midnight on September 2, 2027." />
+    <meta property="og:title" content="Happy Birthday Jeni! 💖 From Abishek" />
+    <meta property="og:description" content="A magical theatrical birthday surprise for Jeni from her loving husband Abishek, counting down to midnight on September 2, 2027." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts: Dancing Script (Cursive/Headings), Quicksand & Poppins (Body & Controls) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="stage-1-active">
+    <!-- Ambient Canvas, Cursor Hearts & Celebratory Vault Confetti -->
+    <canvas id="ambient-canvas"></canvas>
+    <canvas id="cursor-trail-canvas"></canvas>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Global Sound Toggle & Stage Nav Bar -->
+    <header class="top-stage-header" id="top-stage-header">
+      <div class="brand-zone">
+        <span class="brand-sparkle">✨</span>
+        <span class="brand-title">Jeni's Birthday Surprise · From Abishek 💖</span>
+      </div>
+
+      <nav class="stage-indicator-nav" id="stage-indicator-nav" aria-label="Surprise Stages">
+        <button class="stage-step-btn active" data-stage="1" id="nav-btn-stage-1">
+          <span class="step-num">1</span>
+          <span class="step-label">Midnight</span>
+        </button>
+        <span class="step-separator">›</span>
+        <button class="stage-step-btn" data-stage="2" id="nav-btn-stage-2" disabled>
+          <span class="step-num">2</span>
+          <span class="step-label">Passcode</span>
+        </button>
+        <span class="step-separator">›</span>
+        <button class="stage-step-btn" data-stage="3" id="nav-btn-stage-3" disabled>
+          <span class="step-num">3</span>
+          <span class="step-label">Teaser</span>
+        </button>
+        <span class="step-separator">›</span>
+        <button class="stage-step-btn" data-stage="4" id="nav-btn-stage-4" disabled>
+          <span class="step-num">4</span>
+          <span class="step-label">Gifts</span>
+        </button>
+      </nav>
+
+      <div class="audio-toggle-zone">
+        <button id="sound-toggle-btn" class="sound-toggle-btn" aria-label="Toggle Sound Effects" title="Toggle Sound">
+          <span id="sound-icon" class="sound-icon">🔊</span>
+          <span id="sound-status-text" class="sound-status-text">Sound ON</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Surprise Stage Container -->
+    <main class="surprise-viewport" id="surprise-viewport">
+      
+      <!-- Full-Bleed Pleated Red Velvet Curtain Gate (Splits from Center) -->
+      <div class="theatrical-curtains-gate" id="theatrical-curtains-gate">
+        <div class="curtain-half curtain-left" id="curtain-left">
+          <div class="curtain-pleats"></div>
+          <div class="curtain-sheen"></div>
+          <div class="curtain-edge-shadow"></div>
+        </div>
+        <div class="curtain-half curtain-right" id="curtain-right">
+          <div class="curtain-pleats"></div>
+          <div class="curtain-sheen"></div>
+          <div class="curtain-edge-shadow"></div>
+        </div>
+        <!-- Spotlight Burst on Midnight -->
+        <div class="curtain-spotlight-burst" id="spotlight-burst"></div>
+      </div>
+
+      <!-- Stage 1: Central Clock & Countdown Showcase (Positioned on front of Curtains) -->
+      <section class="stage-1-clock-scene visible" id="stage-1-clock-scene" aria-label="Midnight Clock Stage">
+        <div class="theatrical-center-stage" id="theatrical-center-stage">
+          
+          <!-- Ornate Double-Rimmed Golden Clock Face -->
+          <div class="golden-clock-container" id="golden-clock-container">
+            <svg class="golden-clock-svg" viewBox="0 0 400 400" width="380" height="380" aria-label="Midnight Analog Clock">
+              <defs>
+                <!-- Outer Gold Bevel Gradient -->
+                <radialGradient id="clockGoldRingGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="85%" stop-color="#ffd700" />
+                  <stop offset="92%" stop-color="#fff5a6" />
+                  <stop offset="96%" stop-color="#c99718" />
+                  <stop offset="100%" stop-color="#7a5500" />
+                </radialGradient>
+
+                <!-- Metallic Groove Gradient -->
+                <linearGradient id="metallicGrooveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#4a3500" />
+                  <stop offset="50%" stop-color="#1f1500" />
+                  <stop offset="100%" stop-color="#5a4200" />
+                </linearGradient>
+
+                <!-- Inner Gold Beaded Rim Gradient -->
+                <linearGradient id="innerBezelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffe680" />
+                  <stop offset="50%" stop-color="#d4af37" />
+                  <stop offset="100%" stop-color="#997300" />
+                </linearGradient>
+
+                <!-- Dial Background Radial Glow -->
+                <radialGradient id="dialPlumGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#24072b" />
+                  <stop offset="70%" stop-color="#14031d" />
+                  <stop offset="100%" stop-color="#0a0110" />
+                </radialGradient>
+
+                <!-- Hands Glow Filter -->
+                <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="3" result="blur" />
+                  <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                </filter>
+                <filter id="pinkGlow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="2.5" result="blur" />
+                  <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                </filter>
+              </defs>
+
+              <!-- Drop Shadow on Curtains -->
+              <circle cx="200" cy="204" r="185" fill="rgba(0,0,0,0.65)" filter="blur(10px)" />
+
+              <!-- Outer Golden Beveled Frame -->
+              <circle cx="200" cy="200" r="182" fill="url(#clockGoldRingGrad)" stroke="#664600" stroke-width="2" />
+              <circle cx="200" cy="200" r="172" fill="none" stroke="#fff8b3" stroke-width="2.5" opacity="0.9" />
+
+              <!-- Middle Dark Metallic Groove -->
+              <circle cx="200" cy="200" r="169" fill="url(#metallicGrooveGrad)" stroke="#382500" stroke-width="1.5" />
+
+              <!-- Inner Concentric Golden Bezel -->
+              <circle cx="200" cy="200" r="156" fill="url(#innerBezelGrad)" stroke="#ffd700" stroke-width="2" />
+              <circle cx="200" cy="200" r="150" fill="none" stroke="#6b4c00" stroke-width="1.5" />
+
+              <!-- Deep Midnight Plum Clock Dial -->
+              <circle cx="200" cy="200" r="148" fill="url(#dialPlumGrad)" />
+
+              <!-- Perimeter Tick Dots (60 dots) -->
+              <g id="clock-tick-dots" class="clock-tick-dots-group">
+                <!-- Injected via SVG script / static elements -->
+              </g>
+
+              <!-- Roman Numerals I through XII (matching reference image) -->
+              <g class="roman-numerals-group" fill="#ffd700" font-family="'Cinzel', 'Playfair Display', 'Times New Roman', serif" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                <!-- XII at Top -->
+                <text x="200" y="78" font-size="20" letter-spacing="1">XII</text>
+                <!-- I -->
+                <text x="261" y="94" font-size="18">I</text>
+                <!-- II -->
+                <text x="306" y="139" font-size="18">II</text>
+                <!-- III -->
+                <text x="322" y="200" font-size="18">III</text>
+                <!-- IV -->
+                <text x="306" y="261" font-size="18">IV</text>
+                <!-- V -->
+                <text x="261" y="306" font-size="18">V</text>
+                <!-- VI -->
+                <text x="200" y="322" font-size="18">VI</text>
+                <!-- VII -->
+                <text x="139" y="306" font-size="18">VII</text>
+                <!-- VIII -->
+                <text x="94" y="261" font-size="18">VIII</text>
+                <!-- IX -->
+                <text x="78" y="200" font-size="18">IX</text>
+                <!-- X -->
+                <text x="94" y="139" font-size="18">X</text>
+                <!-- XI -->
+                <text x="139" y="94" font-size="18">XI</text>
+              </g>
+
+              <!-- Subtle Center Engraved "M I D N I G H T" Text -->
+              <text x="200" y="162" text-anchor="middle" font-family="'Cinzel', 'Poppins', sans-serif" font-size="9" font-weight="600" fill="#a87fa8" letter-spacing="6" opacity="0.85">M I D N I G H T</text>
+            </svg>
+
+            <!-- Precise Dial Hands Overlay (Anchored at exact center of dial) -->
+            <div class="clock-hands-overlay" aria-hidden="true">
+              <!-- Golden Hour Hand -->
+              <div class="clock-hand hand-hour" id="svg-hand-hour">
+                <div class="hand-hour-shape"></div>
+              </div>
+
+              <!-- Magenta/Rose Slender Minute Hand -->
+              <div class="clock-hand hand-minute" id="svg-hand-minute">
+                <div class="hand-minute-shape"></div>
+              </div>
+
+              <!-- Thin Neon Pink Second Hand -->
+              <div class="clock-hand hand-second" id="svg-hand-second">
+                <div class="hand-second-shape"></div>
+              </div>
+
+              <!-- Ornate Golden Center Pivot Cap -->
+              <div class="clock-center-pivot" id="clock-center-pivot"></div>
+            </div>
+          </div>
+
+          <!-- Exact Midnight Countdown Card for Jeni & Abishek -->
+          <div class="midnight-countdown-card" id="midnight-countdown-card">
+            <div class="countdown-card-inner">
+              <div class="countdown-card-header">
+                <span class="diamond-star">✦</span>
+                <span class="countdown-card-title">MIDNIGHT COUNTDOWN FOR JENI</span>
+                <span class="diamond-star">✦</span>
+              </div>
+
+              <div class="countdown-target-dedication">
+                <span class="dedication-heart">💖</span>
+                <span>From Your Loving Husband, Abishek</span>
+                <span class="dedication-heart">💖</span>
+              </div>
+
+              <div class="countdown-target-date-pill">
+                <span>🎂 September 2, 2027 · Midnight 00:00:00</span>
+              </div>
+
+              <div class="countdown-card-digits" id="digital-clock-time">
+                <div class="countdown-unit-box">
+                  <span class="digit-group" id="digit-days">00</span>
+                  <span class="digit-unit-label">DAYS</span>
+                </div>
+                <span class="digit-separator">:</span>
+                <div class="countdown-unit-box">
+                  <span class="digit-group" id="digit-hours">00</span>
+                  <span class="digit-unit-label">HOURS</span>
+                </div>
+                <span class="digit-separator">:</span>
+                <div class="countdown-unit-box">
+                  <span class="digit-group" id="digit-minutes">00</span>
+                  <span class="digit-unit-label">MIN</span>
+                </div>
+                <span class="digit-separator">:</span>
+                <div class="countdown-unit-box">
+                  <span class="digit-group" id="digit-seconds">00</span>
+                  <span class="digit-unit-label">SEC</span>
+                </div>
+              </div>
+
+              <div class="countdown-card-subtitle" id="countdown-status-banner">
+                Curtains automatically open at midnight of September 2, 2027!
+              </div>
+
+              <!-- Option to Open Surprise Instantly without waiting -->
+              <div class="countdown-card-actions">
+                <button type="button" class="btn-open-now" id="btn-open-now" title="Skip the wait and open Jeni's birthday surprise right now!">
+                  <span class="btn-sparkle">✨</span>
+                  <span class="btn-open-text">Open Surprise Now (Preview)</span>
+                  <span class="btn-gift-icon">🎁</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========================================================
+           STAGE 2: SHINCHAN SECRET LOCKSCREEN (Revealed Behind Gate)
+           ======================================================== -->
+      <section class="stage-panel stage-2" id="stage-2" aria-label="Shinchan Secret Lockscreen Stage">
+        <div class="lockscreen-card" id="lockscreen-card">
+          <!-- Circle Space for Shinchan Mascot -->
+          <div class="cameo-frame-wrapper" id="lockscreen-cameo-wrapper" title="Shinchan Birthday Security">
+            <div class="cameo-golden-ring" id="lockscreen-circle-space">
+              <div class="cameo-inner-glow"></div>
+              <img
+                src="/assets/shinchan-birthday.png"
+                alt="Shinchan Birthday Security Guard"
+                class="cameo-mascot-img"
+                id="lockscreen-mascot-img"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="cameo-badge" id="lockscreen-cameo-badge">Jeni's Birthday Vault 🛡️</div>
+          </div>
+
+          <h2 class="lockscreen-title">Shinchan's Secret Vault for Jeni</h2>
+          <p class="lockscreen-subtitle">Abishek locked special memories inside! Press the keys to reveal secret photos & enter the 4-digit code!</p>
+
+          <!-- 4-Digit PIN Indicators -->
+          <div class="pin-dots-display" id="pin-dots-display" aria-label="Passcode display">
+            <div class="pin-dot" data-index="0"></div>
+            <div class="pin-dot" data-index="1"></div>
+            <div class="pin-dot" data-index="2"></div>
+            <div class="pin-dot" data-index="3"></div>
+          </div>
+
+          <!-- Error/Feedback Message Banner -->
+          <div class="passcode-feedback" id="passcode-feedback">
+            <span class="feedback-icon">💡</span>
+            <span class="feedback-text" id="feedback-text">Hint: Jeni's birthday date (0902) or year (2027)</span>
+          </div>
+
+          <!-- Circular Phone-Style Dialpad -->
+          <div class="dialpad-grid" id="dialpad-grid">
+            <button class="dial-key" data-digit="1"><span class="key-digit">1</span><span class="key-sub"></span></button>
+            <button class="dial-key" data-digit="2"><span class="key-digit">2</span><span class="key-sub">ABC</span></button>
+            <button class="dial-key" data-digit="3"><span class="key-digit">3</span><span class="key-sub">DEF</span></button>
+
+            <button class="dial-key" data-digit="4"><span class="key-digit">4</span><span class="key-sub">GHI</span></button>
+            <button class="dial-key" data-digit="5"><span class="key-digit">5</span><span class="key-sub">JKL</span></button>
+            <button class="dial-key" data-digit="6"><span class="key-digit">6</span><span class="key-sub">MNO</span></button>
+
+            <button class="dial-key" data-digit="7"><span class="key-digit">7</span><span class="key-sub">PQRS</span></button>
+            <button class="dial-key" data-digit="8"><span class="key-digit">8</span><span class="key-sub">TUV</span></button>
+            <button class="dial-key" data-digit="9"><span class="key-digit">9</span><span class="key-sub">WXYZ</span></button>
+
+            <button class="dial-key special-key" data-digit="*" id="key-star"><span class="key-digit">★</span><span class="key-sub">Hint</span></button>
+            <button class="dial-key" data-digit="0"><span class="key-digit">0</span><span class="key-sub">+</span></button>
+            <button class="dial-key special-key" data-action="backspace" id="key-backspace" aria-label="Backspace">
+              <span class="key-digit">⌫</span>
+              <span class="key-sub">Del</span>
+            </button>
+          </div>
+
+          <!-- Bottom Control Bar -->
+          <div class="dialpad-footer-bar">
+            <button class="btn-clear-pin" id="btn-clear-pin">Clear</button>
+            <button class="btn-submit-pin" id="btn-submit-pin">Unlock Vault ✨</button>
+          </div>
+          <div class="keyboard-tip">Physical keyboard active: type 0–9, Backspace, Enter</div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           STAGE 3: INTERACTIVE TEASER ("WILL YOU OPEN YOUR GIFT?")
+           ======================================================== -->
+      <section class="stage-panel stage-3" id="stage-3" aria-label="Teaser Stage">
+        <div class="teaser-card" id="teaser-card">
+          <!-- Dynamic Curved SVG Typography Arched Header -->
+          <div class="arched-svg-header-wrapper" id="arched-header-wrapper">
+            <svg viewBox="0 0 700 130" class="arched-svg-text" aria-label="Will You Open Your Birthday Gift, Jeni?">
+              <defs>
+                <path id="arch-text-path" d="M 40,115 Q 350,15 660,115" />
+                <linearGradient id="gold-pink-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ffd700" />
+                  <stop offset="50%" stop-color="#ff6eb4" />
+                  <stop offset="100%" stop-color="#ffe066" />
+                </linearGradient>
+              </defs>
+              <text class="curved-text-element">
+                <textPath href="#arch-text-path" startOffset="50%" text-anchor="middle">
+                  Will You Open Your Birthday Gift, Jeni? 💖
+                </textPath>
+              </text>
+            </svg>
+          </div>
+
+          <!-- Mascot Display with Dynamic Reaction GIFs -->
+          <div class="teaser-mascot-container">
+            <div class="mascot-speech-bubble" id="mascot-speech-bubble">
+              "Psst Jeni! Abishek wrapped something super special for you! Are you ready?"
+            </div>
+            <div class="teaser-mascot-frame">
+              <img
+                src="/assets/shinchan-gift.gif"
+                alt="Shinchan Gift Mascot"
+                class="teaser-mascot-img"
+                id="teaser-mascot-img"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="mascot-glow-ring"></div>
+          </div>
+
+          <!-- Interactive Choice Buttons Zone -->
+          <div class="teaser-decision-arena" id="decision-arena">
+            <button class="btn-teaser-yes" id="btn-teaser-yes">
+              <span class="btn-sparkle">💖</span>
+              <span class="btn-text">YES, PLEASE! 🎁</span>
+              <span class="btn-sparkle">✨</span>
+            </button>
+
+            <button class="btn-teaser-no" id="btn-teaser-no">
+              <span class="btn-text">NO 😤</span>
+            </button>
+          </div>
+
+          <div class="teaser-hint-note">
+            <span>Tip: Try clicking NO and see what happens to Shinchan!</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           STAGE 4: THREE FLOATING MYSTERY GIFT BOXES
+           ======================================================== -->
+      <section class="stage-panel stage-4" id="stage-4" aria-label="Mystery Gifts Stage">
+        <div class="gifts-stage-header">
+          <div class="gifts-tagline">✨ The Grand Birthday Chamber For Jeni ✨</div>
+          <h2 class="gifts-main-title">Surprises From Your Husband, Abishek</h2>
+          <p class="gifts-subtitle">Three heartfelt surprises crafted with boundless love for your special day on September 2nd. Tap each glowing heart box to unveil what's inside!</p>
+        </div>
+
+        <!-- 3 Floating Neon-Accented Heart Gift Boxes -->
+        <div class="mystery-boxes-trio">
+          <!-- Box 1: Hanging Polaroid Clothesline -->
+          <div class="mystery-box-card box-1" id="box-card-1" tabindex="0" role="button" aria-label="Open Mystery Box 1: Polaroid Clothesline Gallery">
+            <div class="box-floating-wrapper">
+              <div class="neon-heart-box">
+                <div class="box-ribbon-vertical"></div>
+                <div class="box-ribbon-horizontal"></div>
+                <div class="box-ribbon-bow">
+                  <span class="bow-loop left"></span>
+                  <span class="bow-knot"></span>
+                  <span class="bow-loop right"></span>
+                </div>
+                <div class="box-heart-crest">📸</div>
+              </div>
+              <div class="box-pedestal-shadow"></div>
+            </div>
+            <div class="box-info">
+              <div class="box-number-pill">Gift Box 01</div>
+              <h3 class="box-title">Memory Clothesline</h3>
+              <p class="box-desc">A nostalgic gallery of polaroids pinned on a breezy clothesline.</p>
+              <div class="box-open-cue">Click to Open 📸</div>
+            </div>
+          </div>
+
+          <!-- Box 2: Birthday Cake & Make A Wish -->
+          <div class="mystery-box-card box-2" id="box-card-2" tabindex="0" role="button" aria-label="Open Mystery Box 2: Birthday Cake and Make a Wish">
+            <div class="box-floating-wrapper">
+              <div class="neon-heart-box">
+                <div class="box-ribbon-vertical"></div>
+                <div class="box-ribbon-horizontal"></div>
+                <div class="box-ribbon-bow">
+                  <span class="bow-loop left"></span>
+                  <span class="bow-knot"></span>
+                  <span class="bow-loop right"></span>
+                </div>
+                <div class="box-heart-crest">🎂</div>
+              </div>
+              <div class="box-pedestal-shadow"></div>
+            </div>
+            <div class="box-info">
+              <div class="box-number-pill">Gift Box 02</div>
+              <h3 class="box-title">Make A Wish Cake</h3>
+              <p class="box-desc">A hand-crafted 2-tier pastel cake with 7 flickering candles to blow out.</p>
+              <div class="box-open-cue">Click to Open 🎂</div>
+            </div>
+          </div>
+
+          <!-- Box 3: 3D Polaroid & Live Typewriter Letter -->
+          <div class="mystery-box-card box-3" id="box-card-3" tabindex="0" role="button" aria-label="Open Mystery Box 3: 3D Polaroid and Typewriter Letter">
+            <div class="box-floating-wrapper">
+              <div class="neon-heart-box">
+                <div class="box-ribbon-vertical"></div>
+                <div class="box-ribbon-horizontal"></div>
+                <div class="box-ribbon-bow">
+                  <span class="bow-loop left"></span>
+                  <span class="bow-knot"></span>
+                  <span class="bow-loop right"></span>
+                </div>
+                <div class="box-heart-crest">💌</div>
+              </div>
+              <div class="box-pedestal-shadow"></div>
+            </div>
+            <div class="box-info">
+              <div class="box-number-pill">Gift Box 03</div>
+              <h3 class="box-title">Typewriter Letter</h3>
+              <p class="box-desc">A 3D ribboned polaroid paired with a heartfelt live-typed letter.</p>
+              <div class="box-open-cue">Click to Open 💌</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 4 Celebration Footer -->
+        <div class="stage-4-footer-banner">
+          <span>💖 To my dearest wife Jeni: Every moment spent loving you is pure magic. Happy Birthday! — All my love, Abishek 💖</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ========================================================
+         MODAL 1: HANGING POLAROID CLOTHESLINE GALLERY
+         ======================================================== -->
+    <div class="modal-backdrop" id="modal-clothesline" role="dialog" aria-modal="true" aria-labelledby="clothesline-heading">
+      <div class="modal-container clothesline-modal-container">
+        <button class="modal-close-btn" id="close-modal-1" aria-label="Close Gallery (Esc)">✕</button>
+        
+        <div class="modal-header-compact">
+          <div class="modal-pretitle">Box 01 · Special Keepsakes</div>
+          <h2 class="modal-title" id="clothesline-heading">Hanging Memory Clothesline</h2>
+          <p class="modal-subtitle">Cherished memories of Jeni & Abishek hanging gently under the stars. Tap any polaroid to make it sway!</p>
+        </div>
+
+        <!-- Clothesline Arena -->
+        <div class="clothesline-viewport-wrapper">
+          <!-- Wooden Posts & Wire Rope -->
+          <div class="clothesline-post post-left"></div>
+          <div class="clothesline-wire" id="clothesline-wire"></div>
+          <div class="clothesline-post post-right"></div>
+
+          <!-- Horizontal Carousel Track -->
+          <div class="clothesline-track-scroll" id="clothesline-track">
+            <!-- Polaroid 1: bday5.jpeg -->
+            <div class="polaroid-hang-item" data-index="0">
+              <div class="wooden-clothespin">
+                <span class="pin-wood"></span>
+                <span class="pin-spring"></span>
+              </div>
+              <div class="polaroid-frame" tabindex="0" role="button" aria-label="View Memory 1">
+                <div class="polaroid-photo-box">
+                  <img src="/bday5.jpeg" alt="Every Journey With You and sneaking with amma" class="polaroid-img" referrerpolicy="no-referrer" />
+                </div>
+                <div class="polaroid-caption">Every Journey With You and sneaking with amma 🚆</div>
+                <div class="polaroid-date">Sweet Candid Moments · Forever Love</div>
+              </div>
+            </div>
+
+            <!-- Polaroid 2: bday10.jpeg -->
+            <div class="polaroid-hang-item" data-index="1">
+              <div class="wooden-clothespin">
+                <span class="pin-wood"></span>
+                <span class="pin-spring"></span>
+              </div>
+              <div class="polaroid-frame" tabindex="0" role="button" aria-label="View Memory 2">
+                <div class="polaroid-photo-box">
+                  <img src="/bday10.jpeg" alt="Looking Dangerously Irresistible" class="polaroid-img" referrerpolicy="no-referrer" />
+                </div>
+                <div class="polaroid-caption">Looking Dangerously Irresistible · Forever Mine, Wifey 😏💋</div>
+                <div class="polaroid-date">Warning: Heart Melting · Handle With Endless Passion 🔥💖</div>
+              </div>
+            </div>
+
+            <!-- Polaroid 3: bday7.jpeg -->
+            <div class="polaroid-hang-item" data-index="2">
+              <div class="wooden-clothespin">
+                <span class="pin-wood"></span>
+                <span class="pin-spring"></span>
+              </div>
+              <div class="polaroid-frame" tabindex="0" role="button" aria-label="View Memory 3">
+                <div class="polaroid-photo-box">
+                  <img src="/bday7.jpeg" alt="if we were lovers since our childhood" class="polaroid-img" referrerpolicy="no-referrer" />
+                </div>
+                <div class="polaroid-caption">if we were lovers since our childhood 🌸</div>
+                <div class="polaroid-date">Little Angels · Purest Radiance</div>
+              </div>
+            </div>
+
+            <!-- Polaroid 4: bday8.jpeg -->
+            <div class="polaroid-hang-item" data-index="3">
+              <div class="wooden-clothespin">
+                <span class="pin-wood"></span>
+                <span class="pin-spring"></span>
+              </div>
+              <div class="polaroid-frame" tabindex="0" role="button" aria-label="View Memory 4">
+                <div class="polaroid-photo-box">
+                  <img src="/bday8.jpeg" alt="Timeless Grace & Elegance" class="polaroid-img" referrerpolicy="no-referrer" />
+                </div>
+                <div class="polaroid-caption">Timeless Grace & Charm ✨</div>
+                <div class="polaroid-date">Traditional Elegance · Saree Glamour</div>
+              </div>
+            </div>
+
+            <!-- Polaroid 5: bday9.jpeg -->
+            <div class="polaroid-hang-item" data-index="4">
+              <div class="wooden-clothespin">
+                <span class="pin-wood"></span>
+                <span class="pin-spring"></span>
+              </div>
+              <div class="polaroid-frame" tabindex="0" role="button" aria-label="View Memory 5">
+                <div class="polaroid-photo-box">
+                  <img src="/bday9.jpeg" alt="Holding Your Hand Forever" class="polaroid-img" referrerpolicy="no-referrer" />
+                </div>
+                <div class="polaroid-caption">Holding Hands Forever 🤝</div>
+                <div class="polaroid-date">Two Hearts Entwined · Monday & Always</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carousel Controls -->
+          <button class="gallery-nav-btn nav-prev" id="gallery-prev" aria-label="Previous Photo (←)">‹</button>
+          <button class="gallery-nav-btn nav-next" id="gallery-next" aria-label="Next Photo (→)">›</button>
+        </div>
+
+        <div class="modal-footer-toolbar">
+          <div class="gallery-counter" id="gallery-counter">Photo 1 of 5</div>
+          <div class="gallery-hint">Use Keyboard: Left/Right Arrows or Space to cycle</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         MODAL 2: INTERACTIVE BIRTHDAY CAKE & MAKE A WISH
+         ======================================================== -->
+    <div class="modal-backdrop" id="modal-cake" role="dialog" aria-modal="true" aria-labelledby="cake-heading">
+      <div class="modal-container cake-modal-container">
+        <button class="modal-close-btn" id="close-modal-2" aria-label="Close Cake (Esc)">✕</button>
+        
+        <div class="modal-header-compact">
+          <div class="modal-pretitle">Box 02 · Sweet Wishes</div>
+          <h2 class="modal-title" id="cake-heading">Jeni's Birthday Cake & Wishes</h2>
+          <p class="modal-subtitle">Tap each flame to extinguish it, or press Space / Enter to blow them all at once!</p>
+        </div>
+
+        <!-- Interactive Cake Scene with Cute Features -->
+        <div class="cake-stage-scene">
+          
+          <!-- Cute Shinchan Mascot Companion with Speech Bubble -->
+          <div class="cute-mascot-companion" id="cute-mascot-companion">
+            <div class="mascot-avatar-box" id="shinchan-gift-avatar" role="button" tabindex="0" title="Click Shinchan for cute birthday messages!">
+              <img src="/assets/shinchan-gift.gif" alt="Shinchan with Birthday Gift" class="mascot-gift-img" referrerpolicy="no-referrer" />
+              <span class="mascot-party-sparkle">💖</span>
+            </div>
+            <div class="mascot-bubble-box" id="shinchan-cake-speech" role="button" tabindex="0" title="Click Shinchan for cute birthday messages!">
+              <div class="mascot-speaker-badge">Shinchan & Abishek's Birthday Special 🎁</div>
+              <p class="mascot-bubble-text" id="shinchan-cake-text">"Jeni! Abishek baked this cake with 100% pure love and infinite sweetness! Make your secret wish before blowing out the candles! 🎂✨"</p>
+              <span class="mascot-click-hint">👉 Tap Shinchan for cute birthday love notes from Abishek!</span>
+            </div>
+          </div>
+
+          <!-- Cute Cake Decorator / Toppings Bar -->
+          <div class="cute-topping-bar" id="cute-topping-bar">
+            <div class="topping-bar-header">
+              <span class="topping-bar-icon">🎀</span>
+              <span class="topping-bar-title">Decorate Jeni's Birthday Cake:</span>
+              <span class="topping-bar-hint">(Click to pop cute toppings onto the tiers!)</span>
+            </div>
+            <div class="topping-chips-list">
+              <button class="topping-chip" data-topping="strawberry" title="Add fresh sweet strawberries">🍓 Strawberry</button>
+              <button class="topping-chip" data-topping="choco" title="Add chocolate love hearts">🍫 Choco Heart</button>
+              <button class="topping-chip" data-topping="blossom" title="Add pink cherry blossom petals">🌸 Blossom</button>
+              <button class="topping-chip" data-topping="sparkle" title="Add golden stars">⭐ Gold Star</button>
+              <button class="topping-chip" data-topping="cherry" title="Add cute cherries">🍒 Cherries</button>
+              <button class="topping-chip chip-clear" id="btn-clear-toppings" title="Reset toppings">🧹 Clear</button>
+            </div>
+          </div>
+
+          <!-- Arena Wrapper with Left & Right Floating Balloons -->
+          <div class="cake-arena-wrapper">
+            <!-- Left Cute Floating Balloons -->
+            <div class="cute-balloon-cluster balloon-cluster-left">
+              <div class="cute-balloon balloon-pink" data-balloon-id="1" role="button" tabindex="0" title="Tap to pop sweet floating sparkles!">
+                <span class="balloon-icon">💖</span>
+                <span class="balloon-label">Jeni 🌸</span>
+                <div class="balloon-string"></div>
+              </div>
+              <div class="cute-balloon balloon-lavender" data-balloon-id="2" role="button" tabindex="0" title="Tap to pop sweet floating sparkles!">
+                <span class="balloon-icon">⭐</span>
+                <span class="balloon-label">Sept 2 ✨</span>
+                <div class="balloon-string"></div>
+              </div>
+            </div>
+
+            <!-- Central Birthday Cake Display -->
+            <div class="cake-display-area" id="cake-display-area">
+              
+              <!-- 7 Candles on top -->
+              <div class="cake-candles-row" id="cake-candles-row">
+                <!-- Candle 1 -->
+                <div class="candle-unit lit" data-candle-id="1">
+                  <div class="flame-halo"></div>
+                  <div class="candle-flame">
+                    <div class="flame-inner"></div>
+                  </div>
+                  <div class="smoke-puff"></div>
+                  <div class="candle-wick"></div>
+                  <div class="candle-stick candle-pastel-1"></div>
+                </div>
+
+                <!-- Candle 2 -->
+                <div class="candle-unit lit" data-candle-id="2">
+                  <div class="flame-halo"></div>
+                  <div class="candle-flame">
+                    <div class="flame-inner"></div>
+                  </div>
+                  <div class="smoke-puff"></div>
+                  <div class="candle-wick"></div>
+                  <div class="candle-stick candle-pastel-2"></div>
+                </div>
+
+                <!-- Candle 3 -->
+                <div class="candle-unit lit" data-candle-id="3">
+                  <div class="flame-halo"></div>
+                  <div class="candle-flame">
+                    <div class="flame-inner"></div>
+                  </div>
+                  <div class="smoke-puff"></div>
+                  <div class="candle-wick"></div>
+                  <div class="candle-stick candle-pastel-3"></div>
+                </div>
+
+                <!-- Candle 4 (Center Tall) -->
+                <div class="candle-unit lit candle-center" data-candle-id="4">
+                  <div class="flame-halo"></div>
+                  <div class="candle-flame">
+                    <div class="flame-inner"></div>
+                  </div>
+                  <div class="smoke-puff"></div>
+                  <div class="candle-wick"></div>
+                  <div class="candle-stick candle-pastel-4"></div>
+                </div>
+
+                <!-- Candle 5 -->
+                <div class="candle-unit lit" data-candle-id="5">
+                  <div class="flame-halo"></div>
+                  <div class="candle-flame">
+                    <div class="flame-inner"></div>
+                  </div>
+                  <div class="smoke-puff"></div>
+                  <div class="candle-wick"></div>
+                  <div class="candle-stick candle-pastel-5"></div>
+                </div>
+
+                <!-- Candle 6 -->
+                <div class="candle-unit lit" data-candle-id="6">
+                  <div class="flame-halo"></div>
+                  <div class="candle-flame">
+                    <div class="flame-inner"></div>
+                  </div>
+                  <div class="smoke-puff"></div>
+                  <div class="candle-wick"></div>
+                  <div class="candle-stick candle-pastel-6"></div>
+                </div>
+
+                <!-- Candle 7 -->
+                <div class="candle-unit lit" data-candle-id="7">
+                  <div class="flame-halo"></div>
+                  <div class="candle-flame">
+                    <div class="flame-inner"></div>
+                  </div>
+                  <div class="smoke-puff"></div>
+                  <div class="candle-wick"></div>
+                  <div class="candle-stick candle-pastel-7"></div>
+                </div>
+              </div>
+
+              <!-- Hand-Crafted 2-Tier Pastel Birthday Cake (CSS / SVG) -->
+              <div class="cake-sculpture" id="cake-sculpture">
+                <!-- Tier 2 (Top Tier) -->
+                <div class="cake-tier tier-top" id="cake-tier-top">
+                  <div class="tier-frosting-rim">
+                    <span class="cream-drop"></span>
+                    <span class="cream-drop"></span>
+                    <span class="cream-drop"></span>
+                    <span class="cream-drop"></span>
+                    <span class="cream-drop"></span>
+                    <span class="cream-drop"></span>
+                  </div>
+                  <div class="tier-body">
+                    <div class="sprinkle-cluster">
+                      <span class="sprinkle s1"></span>
+                      <span class="sprinkle s2"></span>
+                      <span class="sprinkle s3"></span>
+                      <span class="sprinkle s4"></span>
+                    </div>
+                    <!-- Dynamic Cute Toppings on Top Tier -->
+                    <div class="cake-toppings-layer" id="toppings-layer-top"></div>
+                    <div class="tier-icing-stripes"></div>
+                  </div>
+                </div>
+
+                <!-- Tier 1 (Bottom Tier) -->
+                <div class="cake-tier tier-bottom" id="cake-tier-bottom">
+                  <div class="tier-frosting-rim">
+                    <span class="cream-drop"></span>
+                    <span class="cream-drop"></span>
+                    <span class="cream-drop"></span>
+                    <span class="cream-drop"></span>
+                    <span class="cream-drop"></span>
+                    <span class="cream-drop"></span>
+                    <span class="cream-drop"></span>
+                    <span class="cream-drop"></span>
+                  </div>
+                  <div class="tier-body">
+                    <div class="sprinkle-cluster">
+                      <span class="sprinkle s5"></span>
+                      <span class="sprinkle s6"></span>
+                      <span class="sprinkle s7"></span>
+                      <span class="sprinkle s8"></span>
+                      <span class="sprinkle s9"></span>
+                    </div>
+                    <!-- Dynamic Cute Toppings on Bottom Tier -->
+                    <div class="cake-toppings-layer" id="toppings-layer-bottom"></div>
+                    <div class="gold-pearls-row">
+                      <span class="gold-pearl"></span>
+                      <span class="gold-pearl"></span>
+                      <span class="gold-pearl"></span>
+                      <span class="gold-pearl"></span>
+                      <span class="gold-pearl"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Ornate Golden Cake Pedestal / Plate -->
+                <div class="cake-plate">
+                  <div class="plate-lip"></div>
+                  <div class="plate-pedestal"></div>
+                  <div class="plate-base"></div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right Cute Floating Balloons -->
+            <div class="cute-balloon-cluster balloon-cluster-right">
+              <div class="cute-balloon balloon-gold" data-balloon-id="3" role="button" tabindex="0" title="Tap to pop sweet floating sparkles!">
+                <span class="balloon-icon">💛</span>
+                <span class="balloon-label">Abishek 💍</span>
+                <div class="balloon-string"></div>
+              </div>
+              <div class="cute-balloon balloon-peach" data-balloon-id="4" role="button" tabindex="0" title="Tap to pop sweet floating sparkles!">
+                <span class="balloon-icon">🎂</span>
+                <span class="balloon-label">Forever Love 💕</span>
+                <div class="balloon-string"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Candles Status & Action Bar with Twinkling Music Box -->
+          <div class="cake-controls-panel">
+            <div class="candle-status-pill" id="candle-status-pill">
+              <span class="candle-icon">🕯️</span>
+              <span id="candle-count-label">Candles glowing: 7 / 7</span>
+            </div>
+
+            <div class="cake-action-btns">
+              <button class="btn-blow-all" id="btn-blow-all">
+                🌬️ Blow Out All Candles (Space)
+              </button>
+              <button class="btn-relight" id="btn-relight">
+                🔥 Relight Candles
+              </button>
+              <button class="btn-music-box" id="btn-music-box" title="Play cute music box tune">
+                🎵 Twinkling Music Box
+              </button>
+            </div>
+          </div>
+
+          <!-- Cute Magic Birthday Wish Capsule Jar -->
+          <div class="cute-wish-capsule-box" id="cute-wish-capsule-box">
+            <div class="wish-capsule-header">
+              <span class="wish-jar-glow-icon">✨🏺✨</span>
+              <h3 class="wish-capsule-title">Jeni's Secret Birthday Wish Jar</h3>
+              <p class="wish-capsule-subtitle">Drop a secret wish into the jar — it will be delivered straight to Abishek's heart! 💖</p>
+            </div>
+
+            <!-- Cute Preset Wish Pills -->
+            <div class="wish-preset-pills" id="wish-preset-pills">
+              <button class="wish-pill-btn" data-wish="Midnight ice cream adventures & endless giggles 🍦">🍨 Midnight Ice Cream</button>
+              <button class="wish-pill-btn" data-wish="A romantic surprise vacation together ✈️🏝️">✈️ Dream Vacation with Hubby</button>
+              <button class="wish-pill-btn" data-wish="Unlimited warm cuddles & sweet forehead kisses forever 🥰">🧸 Unlimited Cuddles & Kisses</button>
+              <button class="wish-pill-btn" data-wish="Holding hands & growing old happily together forever 💍">💍 Our Forever Fairy Tale</button>
+            </div>
+
+            <!-- Custom Wish Input -->
+            <div class="wish-custom-input-row">
+              <input type="text" class="wish-text-input" id="wish-custom-input" placeholder="Or type your own secret birthday wish, Jeni... 🌸" maxlength="120" />
+              <button class="btn-cast-wish" id="btn-cast-wish">⭐ Seal My Wish</button>
+            </div>
+
+            <!-- Wish Stored Confirmation Card -->
+            <div class="wish-confirmed-card" id="wish-confirmed-card">
+              <div class="confirmed-star-badge">✨💖✨</div>
+              <div class="confirmed-content">
+                <div class="confirmed-headline">Wish Safely Sealed in Abishek's Heart! 🔒</div>
+                <div class="confirmed-quote" id="confirmed-wish-quote">"Midnight ice cream adventures & endless giggles 🍦"</div>
+                <div class="confirmed-signer">💌 Guaranteed & Granted with all my love, your husband Abishek 💍✨</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Celebration Reveal Banner (Shown after all 7 blown out) -->
+          <div class="wish-celebration-banner" id="wish-celebration-banner">
+            <div class="banner-shinchan-dance">
+              <img src="/assets/shinchan-dance.gif" alt="Shinchan Dancing" class="shinchan-dance-img" referrerpolicy="no-referrer" />
+            </div>
+            <div class="wish-text-block">
+              <h3 class="wish-headline">🎉 Happy Birthday, My Queen Jeni! May All Your Dreams Come True! 🎉</h3>
+              <p class="wish-sub">All 7 candles are blown out! May this year bring you boundless love, laughter, and joy with Abishek ✨</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         MODAL 3: 3D POLAROID & LIVE TYPEWRITER BIRTHDAY LETTER
+         ======================================================== -->
+    <div class="modal-backdrop" id="modal-letter" role="dialog" aria-modal="true" aria-labelledby="letter-heading">
+      <div class="modal-container letter-modal-container">
+        <button class="modal-close-btn" id="close-modal-3" aria-label="Close Letter (Esc)">✕</button>
+        
+        <div class="modal-header-compact">
+          <div class="modal-pretitle">Box 03 · Dedicated to Jeni from Abishek</div>
+          <h2 class="modal-title" id="letter-heading">A Love Letter to My Wife, Jeni</h2>
+          <p class="modal-subtitle">Watch the words come alive, or skip to read the entire letter at your own pace.</p>
+        </div>
+
+        <div class="letter-modal-grid">
+          <!-- 3D Perspective Tilted Polaroid with Satin Ribbon -->
+          <div class="polaroid-3d-perspective-stage" id="polaroid-3d-stage">
+            <div class="polaroid-3d-card" id="polaroid-3d-card">
+              <!-- Ornate Purple Ribbon Bow on Top -->
+              <div class="ribbon-bow-ornament">
+                <span class="ribbon-loop ribbon-left"></span>
+                <span class="ribbon-knot"></span>
+                <span class="ribbon-loop ribbon-right"></span>
+                <span class="ribbon-tail tail-left"></span>
+                <span class="ribbon-tail tail-right"></span>
+              </div>
+
+              <!-- Polaroid Photo: bday11.jpeg -->
+              <div class="polaroid-3d-photo">
+                <img src="/bday11.jpeg" alt="Abishek and Jeni celebrating her 21st Birthday with chocolate cake and love" class="photo-3d-img" referrerpolicy="no-referrer" />
+                <div class="photo-gloss-glare"></div>
+              </div>
+
+              <div class="polaroid-3d-footer">
+                <div class="polaroid-3d-handwritten">"Happy 21st Birthday to my world, Jeni — gazing into your eyes is where I found my forever home. Love you endlessly! ♡"</div>
+                <div class="polaroid-3d-meta">Our 21st Birthday Milestone · Forever Your Husband, Abishek 💖🎂</div>
+              </div>
+            </div>
+            <div class="perspective-hint">Hover / move mouse to tilt in 3D</div>
+          </div>
+
+          <!-- Live Typewriter Parchment Area -->
+          <div class="typewriter-parchment-card">
+            <div class="parchment-header-bar">
+              <div class="parchment-wax-seal">💌</div>
+              <div class="parchment-meta">A Love Letter from Abishek to Jeni · September 2, 2027</div>
+              <div class="typewriter-speed-indicator" id="typing-indicator">
+                <span class="typing-dot"></span> Typing live...
+              </div>
+            </div>
+
+            <!-- Scrollable Letter Text Body -->
+            <div class="typewriter-scroll-container" id="typewriter-scroll-container">
+              <div class="typewriter-text-body" id="typewriter-text-body">
+                <!-- Text lines will type in dynamically -->
+              </div>
+              <span class="typewriter-cursor" id="typewriter-cursor">|</span>
+
+              <!-- Wax Seal / Sticker at end -->
+              <div class="letter-seal-footer" id="letter-seal-footer">
+                <div class="gold-wax-stamp">
+                  <div class="seal-inner">★ J & A ★</div>
+                </div>
+                <div class="signature-line">Forever Your Loving Husband, Abishek 💍💖</div>
+              </div>
+            </div>
+
+            <!-- Typewriter Toolbar -->
+            <div class="parchment-footer-toolbar">
+              <button class="btn-letter-skip" id="btn-skip-typing">⚡ Skip to Full Letter</button>
+              <button class="btn-letter-restart" id="btn-restart-typing">📜 Read From Beginning</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         BIRTHDAY PHOTO LIGHTBOX MODAL (Full Resolution View)
+         ======================================================== -->
+    <div class="photo-lightbox-modal" id="photo-lightbox-modal" aria-hidden="true" role="dialog" aria-label="Birthday Photo Preview">
+      <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+      <div class="lightbox-content">
+        <button class="lightbox-close-btn" id="lightbox-close-btn" aria-label="Close photo preview">✕</button>
+        <div class="lightbox-img-wrapper">
+          <img src="/bday1.jpeg" alt="Full Birthday Memory" class="lightbox-full-img" id="lightbox-full-img" />
+        </div>
+        <div class="lightbox-caption-bar">
+          <span class="lightbox-title" id="lightbox-title">Birthday Memory</span>
+          <div class="lightbox-nav-controls">
+            <button class="lightbox-nav-btn" id="lightbox-prev-btn" aria-label="Previous photo">‹</button>
+            <span class="lightbox-counter" id="lightbox-counter">1 / 4</span>
+            <button class="lightbox-nav-btn" id="lightbox-next-btn" aria-label="Next photo">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Script loading -->
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
